@@ -14,12 +14,18 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Compile bread-compact-esp32
+      - name: Compile bread-compact-esp32 (128x64 OLED)
+        shell: bash
         run: |
-          python3 scripts/build.py bread-compact-esp32 --name bread-compact-esp32 --zip
+          git config --global --add safe.directory '*'
+          . /opt/esp/idf/export.sh
+          python3 scripts/build.py bread-compact-esp32 --name bread-compact-esp32 --language en-US --zip
 
-      - name: Upload Firmware ZIP
+      - name: Upload Firmware Binary
         uses: actions/upload-artifact@v4
         with:
           name: hw724-xiaozhi-firmware
-          path: releases/*.zip
+          path: |
+            build/merged-binary.bin
+            releases/*.zip
+            build/*.zip
