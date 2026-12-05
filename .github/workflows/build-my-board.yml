@@ -1,0 +1,25 @@
+name: Build My HW-724 Firmware
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.1
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Compile bread-compact-esp32
+        run: |
+          python3 scripts/build.py bread-compact-esp32 --zip
+
+      - name: Upload Firmware ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw724-xiaozhi-firmware
+          path: build/*.zip
