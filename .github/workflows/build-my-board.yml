@@ -16,10 +16,10 @@ jobs:
 
       - name: Compile bread-compact-esp32
         run: |
-          python3 scripts/build.py bread-compact-esp32 --zip
+          python3 scripts/build.py bread-compact-esp32 --name bread-compact-esp32 --zip
 
       - name: Upload Firmware ZIP
         uses: actions/upload-artifact@v4
         with:
           name: hw724-xiaozhi-firmware
-          path: build/*.zip
+          path: releases/*.zip
